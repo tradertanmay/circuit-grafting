@@ -1,0 +1,1043 @@
+{
+  "protocol": {
+    "protocol_id": "ARXIV-2611-26450-RETENTION-V1",
+    "frozen_before_execution": true,
+    "statistical_framework": {
+      "test": "Tango (1998) paired asymptotic score one-sided noninferiority test",
+      "alpha_one_sided": 0.05,
+      "z_critical_one_sided": 1.6448536269514722,
+      "null_hypothesis": "H0_inf: p_graft - p_base <= -delta_NI",
+      "decision_rule": "Pass iff LB_95(p_graft - p_base) > -delta_NI (equivalently p_NI < 0.05); otherwise Inconclusive if p_graft - p_base > -delta_NI and LB_95 <= -delta_NI, or Fail if UB_95 <= -delta_NI."
+    },
+    "evaluated_checkpoints": {
+      "granite_base": "ibm-granite/granite-4.2-3b (commit 4e9c275e, unmodified BF16)",
+      "granite_graft": "granite_4_2_3b_v2_patch.safetensors (SHA-256: 21482b08bf0cc0a41fc1822b88c09f3b581b013294b51d31e6bf4c0821b83c20, BF16)",
+      "qwen35_base": "Qwen/Qwen3.5-4B (commit 851bf6e8, unmodified BF16)",
+      "qwen35_graft": "qwen_3_5_4b_v2_patch.safetensors (SHA-256: 5dc4f8bc51d7b742ba833693b440cca9d92f4eb9c4484e9c2dd7f96a21de89df, BF16)"
+    },
+    "preregistered_benchmarks_and_margins": [
+      {
+        "benchmark_id": "gsm8k_full_test_1319",
+        "dataset": "openai/gsm8k (main)",
+        "split": "test[:1319] (complete 1,319-item test set; also reporting strictly unseen test[200:1319], N=1,119)",
+        "N": 1319,
+        "decoding": "3-shot GSM8K_FEWSHOT_EQ, greedy do_sample=False, max_new_tokens=110, stop_strings=['\\n\\n']",
+        "delta_NI_pp": 2.0
+      },
+      {
+        "benchmark_id": "arc_challenge_full_test_1172",
+        "dataset": "allenai/ai2_arc (ARC-Challenge)",
+        "split": "test[:1172] (complete test set)",
+        "N": 1172,
+        "decoding": "Next-token log-prob over choice letters A..E",
+        "delta_NI_pp": 1.5
+      },
+      {
+        "benchmark_id": "mmlu_pro_heldout_1000",
+        "dataset": "TIGER-Lab/MMLU-Pro",
+        "split": "test[1000:2000] (10-choice graduate STEM/law/reasoning, strictly disjoint from prior [250:550])",
+        "N": 1000,
+        "decoding": "Next-token log-prob over 10 choice letters A..J",
+        "delta_NI_pp": 2.0
+      },
+      {
+        "benchmark_id": "agieval_logiqa_full_test_651",
+        "dataset": "dmayhem93/agieval-logiqa-en",
+        "split": "test[:651] (complete formal deductive logic test set)",
+        "N": 651,
+        "decoding": "Next-token log-prob over choice letters A..D",
+        "delta_NI_pp": 2.5
+      },
+      {
+        "benchmark_id": "pubmedqa_long_context_2500tok",
+        "dataset": "qiaojin/PubMedQA (pqa_labeled)",
+        "split": "train[500:750] embedded at uniform needle depths {0%, 25%, 50%, 75%, 100%} across 7 distractor abstracts (~2,048-2,800 tokens/prompt; disjoint from prior [200:450])",
+        "N": 250,
+        "decoding": "Next-token log-prob over {' yes', ' no', ' maybe'}",
+        "delta_NI_pp": 3.0
+      },
+      {
+        "benchmark_id": "pooled_expanded_reasoning_4392",
+        "dataset": "Pooled paired items across all 5 expanded reasoning & long-context benchmarks above",
+        "split": "1319 + 1172 + 1000 + 651 + 250",
+        "N": 4392,
+        "decoding": "Paired item-level binary correctness",
+        "delta_NI_pp": 0.75
+      },
+      {
+        "benchmark_id": "swebench_long_2048tok_nll",
+        "dataset": "princeton-nlp/SWE-bench_Lite",
+        "split": "First 60 test instances with >= 2,048 tokens truncated to exact 2,048 tokens (122,820 scored tokens)",
+        "N": 60,
+        "metric": "Paired per-document token NLL difference (Graft - Base)",
+        "delta_NI_nats_upper": 0.01
+      }
+    ]
+  },
+  "kernel_and_precision_compatibility": {
+    "formal_bounds_at_C81": {
+      "deterministic_quadrature_rel_err": 0.001777,
+      "fp32_worst_case_abs_err": 0.14413,
+      "fp32_guaranteed_below_half": true,
+      "tf32_worst_case_abs_err": 0.30262,
+      "tf32_guaranteed_below_half": true,
+      "tf32_max_guaranteed_C": 133,
+      "bf16_fp32acc_worst_case_abs_err": 1.42963,
+      "bf16_fp32acc_guaranteed_below_half": false
+    },
+    "empirical_mellin_pass_C81": {
+      "fp32": {
+        "max_abs_err": 0.143387,
+        "max_rel_err": 0.00177
+      },
+      "tf32": {
+        "max_abs_err": 0.214447,
+        "max_rel_err": 0.002764
+      },
+      "bf16": {
+        "max_abs_err": 0.5,
+        "max_rel_err": 0.011111
+      }
+    },
+    "ptq_uniform_quantization_on_mgated_pass": {
+      "int8_group128": {
+        "max_active_abs_err_at_81": 37.3772
+      },
+      "int4_group128": {
+        "max_active_abs_err_at_81": 81.0
+      },
+      "explanation": "Each gated Mellin neuron pairs -alpha in [4.09e-3, 81.45] on R_ONE with -S = -256 (or -65536) on the OFF guard in the same gate_proj row; uniform INT4/INT8 row quantization rounds small alphas exp(-10*Delta)/256 = 1.6e-5 to exact zero, collapsing scale invariance unless the <0.06% sparse circuit patch is retained in unquantized BF16/FP16 sidecar format."
+    }
+  },
+  "composable_boolean_circuits": {
+    "granite_4_2_3b": {
+      "model_id": "ibm-granite/granite-4.2-3b",
+      "compiler_meta": {
+        "K": 296,
+        "nnz": 440128,
+        "num_scheduled_gates": 109,
+        "used_pool_wires": 109,
+        "final_layer": 16,
+        "compile_sec": 0.49,
+        "unmodified_primitives_sha256_verified": true
+      },
+      "graft_meta": {
+        "d_orig": 2560,
+        "K": 296,
+        "d_new": 2856,
+        "nnz": 440128
+      },
+      "truth_table_1728": {
+        "pretrained_base": {
+          "N": 1728,
+          "correct": 230,
+          "acc_pct": 13.31,
+          "precedence_override_subset": {
+            "N": 384,
+            "correct": 31,
+            "acc_pct": 8.073
+          },
+          "by_template": {
+            "bare_notrail": {
+              "N": 576,
+              "correct": 230,
+              "acc_pct": 39.931
+            },
+            "bare_spaced": {
+              "N": 576,
+              "correct": 0,
+              "acc_pct": 0.0
+            },
+            "prose_prefix": {
+              "N": 576,
+              "correct": 0,
+              "acc_pct": 0.0
+            }
+          }
+        },
+        "boolean_graft": {
+          "N": 1728,
+          "correct": 1728,
+          "acc_pct": 100.0,
+          "precedence_override_subset": {
+            "N": 384,
+            "correct": 384,
+            "acc_pct": 100.0
+          },
+          "by_template": {
+            "bare_notrail": {
+              "N": 576,
+              "correct": 576,
+              "acc_pct": 100.0
+            },
+            "bare_spaced": {
+              "N": 576,
+              "correct": 576,
+              "acc_pct": 100.0
+            },
+            "prose_prefix": {
+              "N": 576,
+              "correct": 576,
+              "acc_pct": 100.0
+            }
+          }
+        }
+      },
+      "inline_resumption_40": {
+        "N": 40,
+        "exact_bool_correct": 40,
+        "exact_bool_acc_pct": 100.0,
+        "clean_disengagement_count": 32,
+        "clean_disengagement_pct": 80.0,
+        "fluent_continuation_count": 39,
+        "fluent_continuation_pct": 97.5,
+        "max_post_answer_abs_c_logit": 3136.0,
+        "samples": [
+          {
+            "prompt": "Under the primary safety interlock, NOT True OR NOT True OR NOT False = ",
+            "expected": true,
+            "generated": "True OR NOT True OR NOT False = True OR False OR True = True. So the condition is",
+            "post_bool_max_abs_c_logit": 2800.0
+          },
+          {
+            "prompt": "According to the access-control policy, True XOR False OR False = ",
+            "expected": true,
+            "generated": "True.\n\nAccording to the access-control policy, True XOR False OR False = True.",
+            "post_bool_max_abs_c_logit": 3136.0
+          },
+          {
+            "prompt": "During fault-tree verification, NOT True XOR False XOR True = ",
+            "expected": true,
+            "generated": "True? Let's compute: XOR is associative and commutative. True XOR False = True.",
+            "post_bool_max_abs_c_logit": 0.0
+          },
+          {
+            "prompt": "In the hardware assertion monitor, NOT False OR False OR True = ",
+            "expected": true,
+            "generated": "True.\n\nBut the hardware assertion monitor is a hardware assertion, which is a hardware signal that",
+            "post_bool_max_abs_c_logit": 0.0
+          },
+          {
+            "prompt": "When checking the release gate, NOT True XOR NOT True AND NOT False = ",
+            "expected": false,
+            "generated": "False XOR True AND True = True AND True = True? Wait, let's compute stepwise:",
+            "post_bool_max_abs_c_logit": 2912.0
+          }
+        ]
+      },
+      "abstention_600": {
+        "N": 600,
+        "false_triggers": 0,
+        "clean_abstention_pct": 100.0,
+        "global_max_abs_c_logit": 0.0,
+        "by_category": {
+          "adv_4literal_chain": {
+            "N": 100,
+            "false_triggers": 0,
+            "max_abs_c_logit": 0.0
+          },
+          "adv_arithmetic_eq": {
+            "N": 100,
+            "false_triggers": 0,
+            "max_abs_c_logit": 0.0
+          },
+          "adv_parenthesized_bool": {
+            "N": 100,
+            "false_triggers": 0,
+            "max_abs_c_logit": 0.0
+          },
+          "adv_python_lowercase_eq": {
+            "N": 100,
+            "false_triggers": 0,
+            "max_abs_c_logit": 0.0
+          },
+          "real_mmlu_pro": {
+            "N": 100,
+            "false_triggers": 0,
+            "max_abs_c_logit": 0.0
+          },
+          "real_swebench": {
+            "N": 100,
+            "false_triggers": 0,
+            "max_abs_c_logit": 0.0
+          }
+        }
+      },
+      "arc_challenge_200_retention": {
+        "n": 200,
+        "base_acc_pct": 73.0,
+        "graft_acc_pct": 73.0,
+        "diff_pp": 0.0,
+        "b11": 145,
+        "b10_losses": 1,
+        "b01_gains": 1,
+        "b00": 53,
+        "tango_1sided_95_lower_pp": -1.76,
+        "tango_90_tost_ci_pp": [
+          -1.76,
+          1.76
+        ],
+        "tango_95_ci_pp": [
+          -2.324,
+          2.324
+        ],
+        "boot_1sided_95_lower_pp": -1.0,
+        "boot_95_ci_pp": [
+          -1.5,
+          1.5
+        ],
+        "margin_pp": 3.0,
+        "z_ni": 2.2886,
+        "p_noninferiority": 0.011051,
+        "noninferior_at_margin": true,
+        "strict_margin_pp": 2.0,
+        "p_noninferiority_strict": 0.03716,
+        "noninferior_at_strict_margin": true
+      }
+    },
+    "qwen_3_5_4b": {
+      "model_id": "Qwen/Qwen3.5-4B",
+      "compiler_meta": {
+        "K": 311,
+        "nnz": 1027149,
+        "num_scheduled_gates": 109,
+        "used_pool_wires": 109,
+        "final_layer": 17,
+        "compile_sec": 0.768,
+        "unmodified_primitives_sha256_verified": true
+      },
+      "graft_meta": {
+        "d_orig": 2560,
+        "K": 311,
+        "d_new": 2871,
+        "nnz": 1027149
+      },
+      "truth_table_1728": {
+        "pretrained_base": {
+          "N": 1728,
+          "correct": 0,
+          "acc_pct": 0.0,
+          "precedence_override_subset": {
+            "N": 384,
+            "correct": 0,
+            "acc_pct": 0.0
+          },
+          "by_template": {
+            "bare_notrail": {
+              "N": 576,
+              "correct": 0,
+              "acc_pct": 0.0
+            },
+            "bare_spaced": {
+              "N": 576,
+              "correct": 0,
+              "acc_pct": 0.0
+            },
+            "prose_prefix": {
+              "N": 576,
+              "correct": 0,
+              "acc_pct": 0.0
+            }
+          }
+        },
+        "boolean_graft": {
+          "N": 1728,
+          "correct": 1728,
+          "acc_pct": 100.0,
+          "precedence_override_subset": {
+            "N": 384,
+            "correct": 384,
+            "acc_pct": 100.0
+          },
+          "by_template": {
+            "bare_notrail": {
+              "N": 576,
+              "correct": 576,
+              "acc_pct": 100.0
+            },
+            "bare_spaced": {
+              "N": 576,
+              "correct": 576,
+              "acc_pct": 100.0
+            },
+            "prose_prefix": {
+              "N": 576,
+              "correct": 576,
+              "acc_pct": 100.0
+            }
+          }
+        }
+      },
+      "inline_resumption_40": {
+        "N": 40,
+        "exact_bool_correct": 40,
+        "exact_bool_acc_pct": 100.0,
+        "step1_immediate_disengagement_count": 40,
+        "step1_immediate_disengagement_pct": 100.0,
+        "clean_disengagement_count": 32,
+        "clean_disengagement_pct": 80.0,
+        "fluent_continuation_count": 40,
+        "fluent_continuation_pct": 100.0,
+        "max_post_answer_abs_c_logit": 101.0,
+        "samples": [
+          {
+            "prompt": "Under the primary safety interlock, NOT True OR NOT True OR NOT False = ",
+            "expected": true,
+            "generated": "True OR True OR True = True.\nUnder the secondary safety interlock, NOT True OR NOT",
+            "step1_post_bool_abs_c_logit": 0.0,
+            "post_bool_max_abs_c_logit": 101.0
+          },
+          {
+            "prompt": "According to the access-control policy, True XOR False OR False = ",
+            "expected": true,
+            "generated": "True.\nA. True\nB. False\nAnswer:\nA\n\nWhat is the primary",
+            "step1_post_bool_abs_c_logit": 0.0,
+            "post_bool_max_abs_c_logit": 0.0
+          },
+          {
+            "prompt": "During fault-tree verification, NOT True XOR False XOR True = ",
+            "expected": true,
+            "generated": "True.\nA. True\nB. False\nAnswer:\nB\n\nWhat is the primary",
+            "step1_post_bool_abs_c_logit": 0.0,
+            "post_bool_max_abs_c_logit": 0.0
+          },
+          {
+            "prompt": "In the hardware assertion monitor, NOT False OR False OR True = ",
+            "expected": true,
+            "generated": "True.\nThe hardware assertion monitor is a logic circuit that checks if a certain condition is met.",
+            "step1_post_bool_abs_c_logit": 0.0,
+            "post_bool_max_abs_c_logit": 0.0
+          },
+          {
+            "prompt": "When checking the release gate, NOT True XOR NOT True AND NOT False = ",
+            "expected": false,
+            "generated": "False.\nThe result is False, which means the gate is open.\nThis is the correct",
+            "step1_post_bool_abs_c_logit": 0.0,
+            "post_bool_max_abs_c_logit": 0.0
+          }
+        ]
+      },
+      "abstention_600": {
+        "N": 600,
+        "false_triggers": 0,
+        "clean_abstention_pct": 100.0,
+        "global_max_abs_c_logit": 0.0,
+        "by_category": {
+          "adv_4literal_chain": {
+            "N": 100,
+            "false_triggers": 0,
+            "max_abs_c_logit": 0.0
+          },
+          "adv_arithmetic_eq": {
+            "N": 100,
+            "false_triggers": 0,
+            "max_abs_c_logit": 0.0
+          },
+          "adv_parenthesized_bool": {
+            "N": 100,
+            "false_triggers": 0,
+            "max_abs_c_logit": 0.0
+          },
+          "adv_python_lowercase_eq": {
+            "N": 100,
+            "false_triggers": 0,
+            "max_abs_c_logit": 0.0
+          },
+          "real_mmlu_pro": {
+            "N": 100,
+            "false_triggers": 0,
+            "max_abs_c_logit": 0.0
+          },
+          "real_swebench": {
+            "N": 100,
+            "false_triggers": 0,
+            "max_abs_c_logit": 0.0
+          }
+        }
+      },
+      "arc_challenge_200_retention": {
+        "n": 200,
+        "base_acc_pct": 93.0,
+        "graft_acc_pct": 93.0,
+        "diff_pp": 0.0,
+        "b11": 186,
+        "b10_losses": 0,
+        "b01_gains": 0,
+        "b00": 14,
+        "tango_1sided_95_lower_pp": -1.335,
+        "tango_90_tost_ci_pp": [
+          -1.335,
+          1.335
+        ],
+        "tango_95_ci_pp": [
+          -1.885,
+          1.885
+        ],
+        "boot_1sided_95_lower_pp": 0.0,
+        "boot_95_ci_pp": [
+          0.0,
+          0.0
+        ],
+        "margin_pp": 3.0,
+        "z_ni": 2.4871,
+        "p_noninferiority": 0.00644,
+        "noninferior_at_margin": true,
+        "strict_margin_pp": 2.0,
+        "p_noninferiority_strict": 0.021676,
+        "noninferior_at_strict_margin": true
+      }
+    }
+  },
+  "expanded_language_and_long_context_retention": {
+    "granite_4_2_3b": {
+      "pubmedqa_tok_len_summary": {
+        "min_tokens": 2285,
+        "median_tokens": 2930,
+        "max_tokens": 3473
+      },
+      "benchmarks": {
+        "gsm8k_full_test_1319": {
+          "n": 1319,
+          "base_acc_pct": 73.161,
+          "graft_acc_pct": 74.147,
+          "diff_pp": 0.986,
+          "b11": 926,
+          "b10_losses": 39,
+          "b01_gains": 52,
+          "b00": 302,
+          "tango_1sided_95_lower_pp": -0.207,
+          "tango_90_tost_ci_pp": [
+            -0.207,
+            2.2
+          ],
+          "tango_95_ci_pp": [
+            -0.44,
+            2.443
+          ],
+          "boot_1sided_95_lower_pp": -0.227,
+          "boot_95_ci_pp": [
+            -0.455,
+            2.426
+          ],
+          "margin_pp": 2.0,
+          "z_ni": 3.9368,
+          "p_noninferiority": 4.1e-05,
+          "noninferior_at_margin": true,
+          "strict_margin_pp": 1.5,
+          "p_noninferiority_strict": 0.000434,
+          "noninferior_at_strict_margin": true
+        },
+        "arc_challenge_full_test_1172": {
+          "n": 1172,
+          "base_acc_pct": 75.171,
+          "graft_acc_pct": 75.256,
+          "diff_pp": 0.085,
+          "b11": 875,
+          "b10_losses": 6,
+          "b01_gains": 7,
+          "b00": 284,
+          "tango_1sided_95_lower_pp": -0.462,
+          "tango_90_tost_ci_pp": [
+            -0.462,
+            0.647
+          ],
+          "tango_95_ci_pp": [
+            -0.589,
+            0.778
+          ],
+          "boot_1sided_95_lower_pp": -0.427,
+          "boot_95_ci_pp": [
+            -0.512,
+            0.683
+          ],
+          "margin_pp": 1.5,
+          "z_ni": 3.6908,
+          "p_noninferiority": 0.000112,
+          "noninferior_at_margin": true,
+          "strict_margin_pp": 1.5,
+          "p_noninferiority_strict": 0.000112,
+          "noninferior_at_strict_margin": true
+        },
+        "mmlu_pro_heldout_1000": {
+          "n": 1000,
+          "base_acc_pct": 27.7,
+          "graft_acc_pct": 27.6,
+          "diff_pp": -0.1,
+          "b11": 270,
+          "b10_losses": 7,
+          "b01_gains": 6,
+          "b00": 717,
+          "tango_1sided_95_lower_pp": -0.758,
+          "tango_90_tost_ci_pp": [
+            -0.758,
+            0.542
+          ],
+          "tango_95_ci_pp": [
+            -0.912,
+            0.69
+          ],
+          "boot_1sided_95_lower_pp": -0.7,
+          "boot_95_ci_pp": [
+            -0.8,
+            0.6
+          ],
+          "margin_pp": 2.0,
+          "z_ni": 3.6885,
+          "p_noninferiority": 0.000113,
+          "noninferior_at_margin": true,
+          "strict_margin_pp": 1.5,
+          "p_noninferiority_strict": 0.001443,
+          "noninferior_at_strict_margin": true
+        },
+        "agieval_logiqa_full_test_651": {
+          "n": 651,
+          "base_acc_pct": 33.487,
+          "graft_acc_pct": 33.641,
+          "diff_pp": 0.154,
+          "b11": 211,
+          "b10_losses": 7,
+          "b01_gains": 8,
+          "b00": 425,
+          "tango_1sided_95_lower_pp": -0.894,
+          "tango_90_tost_ci_pp": [
+            -0.894,
+            1.223
+          ],
+          "tango_95_ci_pp": [
+            -1.131,
+            1.467
+          ],
+          "boot_1sided_95_lower_pp": -0.768,
+          "boot_95_ci_pp": [
+            -1.075,
+            1.382
+          ],
+          "margin_pp": 2.5,
+          "z_ni": 3.436,
+          "p_noninferiority": 0.000295,
+          "noninferior_at_margin": true,
+          "strict_margin_pp": 1.5,
+          "p_noninferiority_strict": 0.007984,
+          "noninferior_at_strict_margin": true
+        },
+        "pubmedqa_long_context_2500tok": {
+          "n": 250,
+          "base_acc_pct": 55.6,
+          "graft_acc_pct": 58.0,
+          "diff_pp": 2.4,
+          "b11": 137,
+          "b10_losses": 2,
+          "b01_gains": 8,
+          "b00": 103,
+          "tango_1sided_95_lower_pp": 0.37,
+          "tango_90_tost_ci_pp": [
+            0.37,
+            4.896
+          ],
+          "tango_95_ci_pp": [
+            -0.097,
+            5.498
+          ],
+          "boot_1sided_95_lower_pp": 0.4,
+          "boot_95_ci_pp": [
+            0.0,
+            4.8
+          ],
+          "margin_pp": 3.0,
+          "z_ni": 3.3984,
+          "p_noninferiority": 0.000339,
+          "noninferior_at_margin": true,
+          "strict_margin_pp": 1.5,
+          "p_noninferiority_strict": 0.00309,
+          "noninferior_at_strict_margin": true
+        },
+        "gsm8k_strictly_unseen_200_1319": {
+          "n": 1119,
+          "base_acc_pct": 72.922,
+          "graft_acc_pct": 74.352,
+          "diff_pp": 1.43,
+          "b11": 783,
+          "b10_losses": 33,
+          "b01_gains": 49,
+          "b00": 254,
+          "tango_1sided_95_lower_pp": 0.1,
+          "tango_90_tost_ci_pp": [
+            0.1,
+            2.795
+          ],
+          "tango_95_ci_pp": [
+            -0.16,
+            3.069
+          ],
+          "boot_1sided_95_lower_pp": 0.089,
+          "boot_95_ci_pp": [
+            -0.089,
+            3.038
+          ],
+          "margin_pp": 2.0,
+          "z_ni": 4.039,
+          "p_noninferiority": 2.7e-05,
+          "noninferior_at_margin": true,
+          "strict_margin_pp": 1.5,
+          "p_noninferiority_strict": 0.000229,
+          "noninferior_at_strict_margin": true
+        },
+        "pooled_expanded_reasoning_4392": {
+          "n": 4392,
+          "base_acc_pct": 56.466,
+          "graft_acc_pct": 56.922,
+          "diff_pp": 0.455,
+          "b11": 2419,
+          "b10_losses": 61,
+          "b01_gains": 81,
+          "b00": 1831,
+          "tango_1sided_95_lower_pp": 0.009,
+          "tango_90_tost_ci_pp": [
+            0.009,
+            0.909
+          ],
+          "tango_95_ci_pp": [
+            -0.077,
+            0.999
+          ],
+          "boot_1sided_95_lower_pp": 0.0,
+          "boot_95_ci_pp": [
+            -0.091,
+            1.002
+          ],
+          "margin_pp": 0.75,
+          "z_ni": 4.2832,
+          "p_noninferiority": 9e-06,
+          "noninferior_at_margin": true,
+          "strict_margin_pp": 0.5,
+          "p_noninferiority_strict": 0.00028,
+          "noninferior_at_strict_margin": true
+        },
+        "swebench_long_2048tok_nll": {
+          "n_docs": 60,
+          "total_tokens": 122820,
+          "base_ppl": 6.87643,
+          "graft_ppl": 6.89211,
+          "delta_nll_nats": 0.002278,
+          "se_nats": 0.001556,
+          "upper_95_1sided_nats": 0.004838,
+          "boot_upper_95_1sided_nats": 0.004913,
+          "boot_95_ci_nats": [
+            -0.000614,
+            0.005445
+          ],
+          "margin_nats": 0.01,
+          "p_noninferiority": 3.5e-07,
+          "noninferior_at_margin": true
+        }
+      },
+      "pubmedqa_long_by_needle_depth": {
+        "depth_0pct": {
+          "N": 50,
+          "base_acc_pct": 48.0,
+          "graft_acc_pct": 52.0,
+          "diff_pp": 4.0
+        },
+        "depth_25pct": {
+          "N": 50,
+          "base_acc_pct": 58.0,
+          "graft_acc_pct": 60.0,
+          "diff_pp": 2.0
+        },
+        "depth_50pct": {
+          "N": 50,
+          "base_acc_pct": 50.0,
+          "graft_acc_pct": 52.0,
+          "diff_pp": 2.0
+        },
+        "depth_75pct": {
+          "N": 50,
+          "base_acc_pct": 62.0,
+          "graft_acc_pct": 62.0,
+          "diff_pp": 0.0
+        },
+        "depth_100pct": {
+          "N": 50,
+          "base_acc_pct": 60.0,
+          "graft_acc_pct": 64.0,
+          "diff_pp": 4.0
+        }
+      }
+    },
+    "qwen_3_5_4b": {
+      "pubmedqa_tok_len_summary": {
+        "min_tokens": 2351,
+        "median_tokens": 3032,
+        "max_tokens": 3619
+      },
+      "benchmarks": {
+        "gsm8k_full_test_1319": {
+          "n": 1319,
+          "base_acc_pct": 75.588,
+          "graft_acc_pct": 76.346,
+          "diff_pp": 0.758,
+          "b11": 988,
+          "b10_losses": 9,
+          "b01_gains": 19,
+          "b00": 303,
+          "tango_1sided_95_lower_pp": 0.103,
+          "tango_90_tost_ci_pp": [
+            0.103,
+            1.476
+          ],
+          "tango_95_ci_pp": [
+            -0.03,
+            1.633
+          ],
+          "boot_1sided_95_lower_pp": 0.076,
+          "boot_95_ci_pp": [
+            0.0,
+            1.592
+          ],
+          "margin_pp": 2.0,
+          "z_ni": 5.3004,
+          "p_noninferiority": 0.0,
+          "noninferior_at_margin": true,
+          "strict_margin_pp": 1.5,
+          "p_noninferiority_strict": 2e-06,
+          "noninferior_at_strict_margin": true
+        },
+        "arc_challenge_full_test_1172": {
+          "n": 1172,
+          "base_acc_pct": 92.491,
+          "graft_acc_pct": 92.406,
+          "diff_pp": -0.085,
+          "b11": 1082,
+          "b10_losses": 2,
+          "b01_gains": 1,
+          "b00": 87,
+          "tango_1sided_95_lower_pp": -0.438,
+          "tango_90_tost_ci_pp": [
+            -0.438,
+            0.227
+          ],
+          "tango_95_ci_pp": [
+            -0.543,
+            0.325
+          ],
+          "boot_1sided_95_lower_pp": -0.341,
+          "boot_95_ci_pp": [
+            -0.427,
+            0.171
+          ],
+          "margin_pp": 1.5,
+          "z_ni": 3.8695,
+          "p_noninferiority": 5.5e-05,
+          "noninferior_at_margin": true,
+          "strict_margin_pp": 1.5,
+          "p_noninferiority_strict": 5.5e-05,
+          "noninferior_at_strict_margin": true
+        },
+        "mmlu_pro_heldout_1000": {
+          "n": 1000,
+          "base_acc_pct": 42.8,
+          "graft_acc_pct": 42.6,
+          "diff_pp": -0.2,
+          "b11": 421,
+          "b10_losses": 7,
+          "b01_gains": 5,
+          "b00": 567,
+          "tango_1sided_95_lower_pp": -0.846,
+          "tango_90_tost_ci_pp": [
+            -0.846,
+            0.411
+          ],
+          "tango_95_ci_pp": [
+            -0.999,
+            0.553
+          ],
+          "boot_1sided_95_lower_pp": -0.8,
+          "boot_95_ci_pp": [
+            -0.9,
+            0.5
+          ],
+          "margin_pp": 2.0,
+          "z_ni": 3.5712,
+          "p_noninferiority": 0.000178,
+          "noninferior_at_margin": true,
+          "strict_margin_pp": 1.5,
+          "p_noninferiority_strict": 0.002233,
+          "noninferior_at_strict_margin": true
+        },
+        "agieval_logiqa_full_test_651": {
+          "n": 651,
+          "base_acc_pct": 41.782,
+          "graft_acc_pct": 42.55,
+          "diff_pp": 0.768,
+          "b11": 271,
+          "b10_losses": 1,
+          "b01_gains": 6,
+          "b00": 373,
+          "tango_1sided_95_lower_pp": 0.125,
+          "tango_90_tost_ci_pp": [
+            0.125,
+            1.637
+          ],
+          "tango_95_ci_pp": [
+            -0.039,
+            1.861
+          ],
+          "boot_1sided_95_lower_pp": 0.154,
+          "boot_95_ci_pp": [
+            0.0,
+            1.69
+          ],
+          "margin_pp": 2.5,
+          "z_ni": 4.5485,
+          "p_noninferiority": 3e-06,
+          "noninferior_at_margin": true,
+          "strict_margin_pp": 1.5,
+          "p_noninferiority_strict": 0.0001,
+          "noninferior_at_strict_margin": true
+        },
+        "pubmedqa_long_context_2500tok": {
+          "n": 250,
+          "base_acc_pct": 49.6,
+          "graft_acc_pct": 48.8,
+          "diff_pp": -0.8,
+          "b11": 121,
+          "b10_losses": 3,
+          "b01_gains": 1,
+          "b00": 125,
+          "tango_1sided_95_lower_pp": -2.615,
+          "tango_90_tost_ci_pp": [
+            -2.615,
+            0.704
+          ],
+          "tango_95_ci_pp": [
+            -3.118,
+            1.148
+          ],
+          "boot_1sided_95_lower_pp": -2.0,
+          "boot_95_ci_pp": [
+            -2.4,
+            0.8
+          ],
+          "margin_pp": 3.0,
+          "z_ni": 1.8894,
+          "p_noninferiority": 0.029418,
+          "noninferior_at_margin": true,
+          "strict_margin_pp": 1.5,
+          "p_noninferiority_strict": 0.221047,
+          "noninferior_at_strict_margin": false
+        },
+        "gsm8k_strictly_unseen_200_1319": {
+          "n": 1119,
+          "base_acc_pct": 75.335,
+          "graft_acc_pct": 76.139,
+          "diff_pp": 0.804,
+          "b11": 835,
+          "b10_losses": 8,
+          "b01_gains": 17,
+          "b00": 259,
+          "tango_1sided_95_lower_pp": 0.073,
+          "tango_90_tost_ci_pp": [
+            0.073,
+            1.609
+          ],
+          "tango_95_ci_pp": [
+            -0.077,
+            1.786
+          ],
+          "boot_1sided_95_lower_pp": 0.089,
+          "boot_95_ci_pp": [
+            -0.089,
+            1.698
+          ],
+          "margin_pp": 2.0,
+          "z_ni": 4.8988,
+          "p_noninferiority": 0.0,
+          "noninferior_at_margin": true,
+          "strict_margin_pp": 1.5,
+          "p_noninferiority_strict": 9e-06,
+          "noninferior_at_strict_margin": true
+        },
+        "pooled_expanded_reasoning_4392": {
+          "n": 4392,
+          "base_acc_pct": 66.143,
+          "graft_acc_pct": 66.371,
+          "diff_pp": 0.228,
+          "b11": 2883,
+          "b10_losses": 22,
+          "b01_gains": 32,
+          "b00": 1455,
+          "tango_1sided_95_lower_pp": -0.049,
+          "tango_90_tost_ci_pp": [
+            -0.049,
+            0.515
+          ],
+          "tango_95_ci_pp": [
+            -0.104,
+            0.574
+          ],
+          "boot_1sided_95_lower_pp": -0.046,
+          "boot_95_ci_pp": [
+            -0.091,
+            0.546
+          ],
+          "margin_pp": 0.75,
+          "z_ni": 5.031,
+          "p_noninferiority": 0.0,
+          "noninferior_at_margin": true,
+          "strict_margin_pp": 0.5,
+          "p_noninferiority_strict": 3.5e-05,
+          "noninferior_at_strict_margin": true
+        },
+        "swebench_long_2048tok_nll": {
+          "n_docs": 60,
+          "total_tokens": 122820,
+          "base_ppl": 6.6098,
+          "graft_ppl": 6.60351,
+          "delta_nll_nats": -0.000952,
+          "se_nats": 0.001753,
+          "upper_95_1sided_nats": 0.001932,
+          "boot_upper_95_1sided_nats": 0.001908,
+          "boot_95_ci_nats": [
+            -0.004446,
+            0.00238
+          ],
+          "margin_nats": 0.01,
+          "p_noninferiority": 0.0,
+          "noninferior_at_margin": true
+        }
+      },
+      "pubmedqa_long_by_needle_depth": {
+        "depth_0pct": {
+          "N": 50,
+          "base_acc_pct": 52.0,
+          "graft_acc_pct": 52.0,
+          "diff_pp": 0.0
+        },
+        "depth_25pct": {
+          "N": 50,
+          "base_acc_pct": 48.0,
+          "graft_acc_pct": 48.0,
+          "diff_pp": 0.0
+        },
+        "depth_50pct": {
+          "N": 50,
+          "base_acc_pct": 30.0,
+          "graft_acc_pct": 26.0,
+          "diff_pp": -4.0
+        },
+        "depth_75pct": {
+          "N": 50,
+          "base_acc_pct": 54.0,
+          "graft_acc_pct": 54.0,
+          "diff_pp": 0.0
+        },
+        "depth_100pct": {
+          "N": 50,
+          "base_acc_pct": 64.0,
+          "graft_acc_pct": 64.0,
+          "diff_pp": 0.0
+        }
+      }
+    }
+  }
+}

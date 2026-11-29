@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "circuit-grafting"
+version = "0.1.0"
+description = "A CPU Inside an LLM: Zero-Gradient Compilation of Exact Circuits into Pretrained Weights (arXiv:2611.26450)"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Tanmay Sah" }]
+requires-python = ">=3.11"
+keywords = [
+    "llm",
+    "mechanistic-interpretability",
+    "circuit-compilation",
+    "mellin-transform",
+    "swiglu",
+    "rope",
+    "gated-deltanet",
+    "sparse-sidecar",
+]
+dependencies = [
+    "torch>=2.8.0",
+    "transformers>=5.0.0",
+    "safetensors>=0.4.3",
+    "huggingface_hub>=0.24.0",
+    "datasets>=2.20.0",
+    "numpy>=1.26.0",
+    "mpmath>=1.3.0",
+]
+
+[project.optional-dependencies]
+app = ["gradio>=5.0.0"]
+dev = ["pytest>=8.0.0"]
+
+[project.urls]
+Paper = "https://arxiv.org/abs/2611.26450"
+Repository = "https://github.com/tradertanmay/circuit-grafting"
+
+[project.scripts]
+circuit-graft-visualize = "circuit_grafting.visualizer:main"
+circuit-graft-inspect = "circuit_grafting.cli_inspector:main"
+
+[tool.setuptools]
+packages = [
+    "circuit_grafting",
+    "circuit_grafting.primitives",
+    "circuit_grafting.circuits",
+    "circuit_grafting.circuits.arithmetic_auto",
+    "circuit_grafting.circuits.boolean",
+    "circuit_grafting.circuits.granite",
+    "circuit_grafting.circuits.qwen35",
+    "circuit_grafting.sidecar",
+    "circuit_grafting._patches",
+]
+
+[tool.setuptools.package-dir]
+"circuit_grafting" = "src/circuit_grafting"
+"circuit_grafting.primitives" = "src/primitives"
+"circuit_grafting.circuits" = "src/circuits"
+"circuit_grafting.circuits.arithmetic_auto" = "src/circuits/arithmetic_auto"
+"circuit_grafting.circuits.boolean" = "src/circuits/boolean"
+"circuit_grafting.circuits.granite" = "src/circuits/granite"
+"circuit_grafting.circuits.qwen35" = "src/circuits/qwen35"
+"circuit_grafting.sidecar" = "src/sidecar"
+"circuit_grafting._patches" = "patches"
+
+[tool.setuptools.package-data]
+"circuit_grafting._patches" = ["*.safetensors", "*.json", "*.md"]

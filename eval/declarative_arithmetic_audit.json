@@ -1,0 +1,221 @@
+{
+  "frozen_sha256_verified": {
+    "mellin_primitives.py": true,
+    "qwen35_deltanet_shift.py": true,
+    "granite_4_2_3b_v2_patch.safetensors": true,
+    "qwen_3_5_4b_v2_patch.safetensors": true
+  },
+  "device": "mps",
+  "granite": {
+    "calib_sec": 0.997,
+    "patch_size_mb": 12.27,
+    "compiler_report_6d_pure_ssa": {
+      "routing_kind": "rope_gqa",
+      "max_chunk_len": 3,
+      "max_digits": 6,
+      "num_compositions": 51,
+      "allocated_K": 1735,
+      "symbolic_wires": 847,
+      "ring_pool_wires": 0,
+      "virgin_pool_wires": 888,
+      "scheduled_step_ops": 888,
+      "scheduled_pass_ops": 488,
+      "active_routing_layers": 10,
+      "final_active_layer": 38,
+      "backbone_num_layers": 40,
+      "total_neurons": 57356,
+      "max_neurons_per_layer": 9864,
+      "nnz": 1068344,
+      "compile_sec": 2.685
+    },
+    "compiler_report_6d_ring": {
+      "routing_kind": "rope_gqa",
+      "max_chunk_len": 3,
+      "max_digits": 6,
+      "num_compositions": 51,
+      "allocated_K": 1302,
+      "symbolic_wires": 847,
+      "ring_pool_wires": 200,
+      "virgin_pool_wires": 255,
+      "scheduled_step_ops": 888,
+      "scheduled_pass_ops": 488,
+      "active_routing_layers": 10,
+      "final_active_layer": 38,
+      "backbone_num_layers": 40,
+      "total_neurons": 139646,
+      "max_neurons_per_layer": 9864,
+      "nnz": 1397634,
+      "compile_sec": 4.406
+    },
+    "hand_scheduled_v2_ref": {
+      "K": 1140,
+      "nnz": 1327398,
+      "final_active_layer": 39
+    },
+    "eval_6d_fp32_sidecar": {
+      "N_arith": 300,
+      "alu_prefix_acc_pct": 94.33,
+      "lead_int_acc_pct": 92.33,
+      "add_acc_pct": 90.0,
+      "sub_acc_pct": 94.0,
+      "mul_acc_pct": 93.0,
+      "g3_g7_exact_of_5": 5,
+      "inline_50_exact_pct": 98.0,
+      "inline_50_disengage_pct": 100.0,
+      "inline_50_fluent_pct": 98.0,
+      "ood_200_false_triggers": 0,
+      "ood_200_max_abs_dz_circ": 0.0,
+      "arc_c_200": {
+        "base_acc_pct": 75.5,
+        "graft_acc_pct": 76.0,
+        "b10_base_only": 0,
+        "b01_graft_only": 1,
+        "tango_p_ni": 0.006556,
+        "noninferior_pass": true
+      }
+    },
+    "eval_6d_bf16_sidecar": {
+      "N_arith": 300,
+      "alu_prefix_acc_pct": 93.67,
+      "lead_int_acc_pct": 91.67,
+      "add_acc_pct": 90.0,
+      "sub_acc_pct": 94.0,
+      "mul_acc_pct": 91.0
+    },
+    "scaling_4digit_14_compositions": {
+      "compiler_report": {
+        "routing_kind": "rope_gqa",
+        "max_chunk_len": 3,
+        "max_digits": 4,
+        "num_compositions": 14,
+        "allocated_K": 1127,
+        "symbolic_wires": 598,
+        "ring_pool_wires": 0,
+        "virgin_pool_wires": 529,
+        "scheduled_step_ops": 529,
+        "scheduled_pass_ops": 292,
+        "active_routing_layers": 9,
+        "final_active_layer": 38,
+        "backbone_num_layers": 40,
+        "total_neurons": 35077,
+        "max_neurons_per_layer": 6840,
+        "nnz": 963202,
+        "compile_sec": 1.597
+      },
+      "eval_100_fp32_sidecar": {
+        "N_arith": 100,
+        "alu_prefix_acc_pct": 90.0,
+        "lead_int_acc_pct": 90.0,
+        "add_acc_pct": 94.12,
+        "sub_acc_pct": 93.94,
+        "mul_acc_pct": 81.82
+      }
+    },
+    "scaling_8digit_176_compositions": {
+      "compiler_report": {
+        "routing_kind": "rope_gqa",
+        "max_chunk_len": 3,
+        "max_digits": 8,
+        "num_compositions": 176,
+        "allocated_K": 2568,
+        "symbolic_wires": 1121,
+        "ring_pool_wires": 0,
+        "virgin_pool_wires": 1447,
+        "scheduled_step_ops": 1447,
+        "scheduled_pass_ops": 732,
+        "active_routing_layers": 10,
+        "final_active_layer": 38,
+        "backbone_num_layers": 40,
+        "total_neurons": 89515,
+        "max_neurons_per_layer": 14080,
+        "nnz": 1255471,
+        "compile_sec": 6.835
+      },
+      "eval_150_fp32_sidecar": {
+        "N_arith": 150,
+        "alu_prefix_acc_pct": 92.0,
+        "lead_int_acc_pct": 88.67,
+        "add_acc_pct": 92.0,
+        "sub_acc_pct": 92.0,
+        "mul_acc_pct": 82.0
+      }
+    }
+  },
+  "qwen": {
+    "calib_sec": 1.595,
+    "patch_size_mb": 26.39,
+    "compiler_report_6d_ssa": {
+      "routing_kind": "gated_deltanet",
+      "max_chunk_len": 1,
+      "max_digits": 6,
+      "num_compositions": 6,
+      "allocated_K": 2528,
+      "symbolic_wires": 1670,
+      "ring_pool_wires": 0,
+      "virgin_pool_wires": 858,
+      "scheduled_step_ops": 858,
+      "scheduled_pass_ops": 906,
+      "active_routing_layers": 12,
+      "final_active_layer": 31,
+      "backbone_num_layers": 32,
+      "total_neurons": 60349,
+      "max_neurons_per_layer": 12630,
+      "nnz": 2253595,
+      "compile_sec": 6.39
+    },
+    "compiler_report_6d_ring": {
+      "routing_kind": "gated_deltanet",
+      "max_chunk_len": 1,
+      "max_digits": 6,
+      "num_compositions": 6,
+      "allocated_K": 2348,
+      "symbolic_wires": 1670,
+      "ring_pool_wires": 238,
+      "virgin_pool_wires": 440,
+      "scheduled_step_ops": 858,
+      "scheduled_pass_ops": 906,
+      "active_routing_layers": 12,
+      "final_active_layer": 31,
+      "backbone_num_layers": 32,
+      "total_neurons": 114689,
+      "max_neurons_per_layer": 12630,
+      "nnz": 2470955,
+      "compile_sec": 5.778
+    },
+    "hand_scheduled_v2_ref": {
+      "K": 2555,
+      "nnz": 2386234,
+      "final_active_layer": 31
+    },
+    "eval_6d_fp32_sidecar": {
+      "N_arith": 300,
+      "alu_prefix_acc_pct": 97.0,
+      "lead_int_acc_pct": 96.33,
+      "add_acc_pct": 96.0,
+      "sub_acc_pct": 95.0,
+      "mul_acc_pct": 98.0,
+      "g3_g7_exact_of_5": 5,
+      "inline_50_exact_pct": 96.0,
+      "inline_50_disengage_pct": 100.0,
+      "inline_50_fluent_pct": 96.0,
+      "ood_200_false_triggers": 0,
+      "ood_200_max_abs_dz_circ": 0.0,
+      "arc_c_200": {
+        "base_acc_pct": 92.0,
+        "graft_acc_pct": 92.0,
+        "b10_base_only": 0,
+        "b01_graft_only": 0,
+        "tango_p_ni": 0.01177,
+        "noninferior_pass": true
+      }
+    },
+    "eval_6d_bf16_sidecar": {
+      "N_arith": 300,
+      "alu_prefix_acc_pct": 95.67,
+      "lead_int_acc_pct": 95.67,
+      "add_acc_pct": 94.0,
+      "sub_acc_pct": 94.0,
+      "mul_acc_pct": 99.0
+    }
+  }
+}

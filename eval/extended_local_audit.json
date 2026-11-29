@@ -1,0 +1,111 @@
+{
+  "wire_reuse_and_tc0_maj_par": {
+    "granite_boolean_wire_reuse": {
+      "K_ssa_write_once": 296,
+      "K_colored_ring_reuse": 274,
+      "reduction_pct": 7.43,
+      "ssa_prestep_wires": 109,
+      "ring_prestep_wires": 89,
+      "ssa_intermediate_wires": 23,
+      "colored_intermediate_wires": 21,
+      "erasure_pass_ops_added": 555,
+      "final_layer": 16
+    },
+    "qwen_boolean_wire_reuse": {
+      "K_ssa_write_once": 311,
+      "K_colored_ring_reuse": 289,
+      "reduction_pct": 7.07,
+      "ssa_prestep_wires": 109,
+      "ring_prestep_wires": 89,
+      "ssa_intermediate_wires": 23,
+      "colored_intermediate_wires": 21,
+      "erasure_pass_ops_added": 555,
+      "final_layer": 20
+    },
+    "second_tc0_circuit_5bit_majority_and_parity": {
+      "N_exhaustive": 64,
+      "bf16_random_rmsnorm_swing_correct": 64,
+      "acc_pct": 100.0,
+      "scheduled_gates": 9,
+      "depth_layers": 5,
+      "K_wires": 22
+    }
+  },
+  "activation_sensitivity": {
+    "silu_exact": {
+      "mellin_constant_I": 0.82246703,
+      "fp32_max_abs_err_payload7_250x": 3.4e-05,
+      "bf16_max_abs_err_payload7_250x": 0.03125
+    },
+    "gelu_erf_exact": {
+      "mellin_constant_I": 0.25,
+      "fp32_max_abs_err_payload7_250x": 0.004973,
+      "bf16_max_abs_err_payload7_250x": 0.0625
+    },
+    "gelu_pytorch_tanh": {
+      "mellin_constant_I": 0.24958577,
+      "fp32_max_abs_err_payload7_250x": 0.007007,
+      "bf16_max_abs_err_payload7_250x": 0.0625,
+      "uncalibrated_erf_constant_0.25_fp32_err": 0.01859,
+      "systematic_rel_bias_pct_if_uncalibrated": 0.1657
+    },
+    "quick_gelu": {
+      "mellin_constant_I": 0.28392222,
+      "fp32_max_abs_err_payload7_250x": 3.4e-05,
+      "bf16_max_abs_err_payload7_250x": 0.0625
+    }
+  },
+  "tc0_division_and_scaling": {
+    "division_6digit_newton_raphson_simulation_10k": {
+      "naive_restoring_division_mlp_layers": 40,
+      "mellin_spline_nr_mlp_layers": 8,
+      "projected_delta_K_wires": 1480,
+      "projected_delta_nnz_millions": 1.92,
+      "fp32_sidecar_exact_pct": 100.0,
+      "tf32_1step_corr_exact_pct": 73.88,
+      "bf16_1step_corr_exact_pct": 56.1
+    },
+    "digit_length_scaling_projections": [
+      {
+        "digits_D": 6,
+        "base1000_chunks": 2,
+        "add_sub_K_wires": 380,
+        "add_sub_depth_L": 18,
+        "full_alu_pm_mul_K_wires": 1140,
+        "full_alu_depth_L": 28,
+        "max_mul_carry_1digit": 54,
+        "required_sidecar_precision": "TF32 / FP32-Sidecar"
+      },
+      {
+        "digits_D": 9,
+        "base1000_chunks": 3,
+        "add_sub_K_wires": 525,
+        "add_sub_depth_L": 20,
+        "full_alu_pm_mul_K_wires": 2225,
+        "full_alu_depth_L": 32,
+        "max_mul_carry_1digit": 81,
+        "required_sidecar_precision": "TF32 / FP32-Sidecar"
+      },
+      {
+        "digits_D": 12,
+        "base1000_chunks": 4,
+        "add_sub_K_wires": 670,
+        "add_sub_depth_L": 22,
+        "full_alu_pm_mul_K_wires": 3577,
+        "full_alu_depth_L": 36,
+        "max_mul_carry_1digit": 108,
+        "required_sidecar_precision": "FP32-Sidecar (limb-split >7d)"
+      },
+      {
+        "digits_D": 18,
+        "base1000_chunks": 6,
+        "add_sub_K_wires": 960,
+        "add_sub_depth_L": 26,
+        "full_alu_pm_mul_K_wires": 6984,
+        "full_alu_depth_L": 44,
+        "max_mul_carry_1digit": 162,
+        "required_sidecar_precision": "FP32-Sidecar (limb-split >7d)"
+      }
+    ]
+  }
+}

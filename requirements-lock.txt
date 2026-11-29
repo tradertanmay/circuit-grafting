@@ -1,0 +1,13 @@
+# Pinned exact versions verified on Python 3.12 (macOS Apple Silicon MPS / Linux CUDA)
+# Install for exact environment reproduction: pip install -r requirements-lock.txt
+torch==2.13.0
+transformers==5.22.2
+safetensors==0.8.0
+huggingface-hub==2.4.0
+datasets==5.0.1
+numpy==2.5.2
+mpmath==1.3.0
+pillow==12.3.0
+pytest==9.1.1
+tokenizers==0.23.3
+accelerate==1.15.0

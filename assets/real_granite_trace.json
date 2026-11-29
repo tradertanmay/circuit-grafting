@@ -1,0 +1,434 @@
+{
+  "schema_version": 2,
+  "generator": "scripts/capture_hero_trace.py",
+  "model": "ibm-granite/granite-4.2-3b",
+  "patch": "patches/granite_4_2_3b_v2_patch.safetensors",
+  "patch_sha256": "21482b08bf0cc0a41fc1822b88c09f3b581b013294b51d31e6bf4c0821b83c20",
+  "runtime": "SparseSidecarGranite (BF16 W_NL + FP32 W_circ)",
+  "device": "mps",
+  "active_threshold": 0.5,
+  "cases": [
+    {
+      "id": "inline_prose_6d",
+      "category": "inline_prose",
+      "title": "6-Digit Inline Prose (Base LM Fails vs. Grafted Exact + Clean NL Resumption)",
+      "prompt": "Warehouse audit: Combining both regional offices gives 482913 + 194827 = ",
+      "expected": "677740",
+      "base_output": "672640 employees. The audit is",
+      "base_steps": [
+        {
+          "token": "67",
+          "token_id": 3080
+        },
+        {
+          "token": "26",
+          "token_id": 1627
+        },
+        {
+          "token": "40",
+          "token_id": 1272
+        },
+        {
+          "token": " employees",
+          "token_id": 8420
+        },
+        {
+          "token": ".",
+          "token_id": 13
+        },
+        {
+          "token": " The",
+          "token_id": 578
+        },
+        {
+          "token": " audit",
+          "token_id": 25261
+        },
+        {
+          "token": " is",
+          "token_id": 374
+        }
+      ],
+      "grafted_output": "677740 employees. The audit is performed",
+      "circuit_output": "677740",
+      "max_dz_circ": 43529.8086,
+      "steps": [
+        {
+          "token": "677",
+          "token_id": 24375,
+          "dz_circ": 37778.5508,
+          "active": true
+        },
+        {
+          "token": "740",
+          "token_id": 21112,
+          "dz_circ": 43529.8086,
+          "active": true
+        },
+        {
+          "token": " employees",
+          "token_id": 8420,
+          "dz_circ": 0.0,
+          "active": false
+        },
+        {
+          "token": ".",
+          "token_id": 13,
+          "dz_circ": 0.0,
+          "active": false
+        },
+        {
+          "token": " The",
+          "token_id": 578,
+          "dz_circ": 0.0,
+          "active": false
+        },
+        {
+          "token": " audit",
+          "token_id": 25261,
+          "dz_circ": 0.0,
+          "active": false
+        },
+        {
+          "token": " is",
+          "token_id": 374,
+          "dz_circ": 0.0,
+          "active": false
+        },
+        {
+          "token": " performed",
+          "token_id": 10887,
+          "dz_circ": 0.0,
+          "active": false
+        }
+      ],
+      "stop_on_disengage": {
+        "output": "677740",
+        "disengage_step_dz_circ": 0.0,
+        "steps": [
+          {
+            "token": "677",
+            "token_id": 24375,
+            "dz_circ": 37778.5508,
+            "active": true
+          },
+          {
+            "token": "740",
+            "token_id": 21112,
+            "dz_circ": 43529.8086,
+            "active": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "bare_prompt_carry",
+      "category": "bare_prompt",
+      "title": "Bare Prompt Carry (Greedy vs. Disengagement Stop)",
+      "prompt": "999999 + 1 = ",
+      "expected": "1000000",
+      "base_output": "101.\n\nBut the problem statement says \"",
+      "base_steps": [
+        {
+          "token": "101",
+          "token_id": 4645
+        },
+        {
+          "token": ".",
+          "token_id": 13
+        },
+        {
+          "token": "\n",
+          "token_id": 198
+        },
+        {
+          "token": "\n",
+          "token_id": 198
+        },
+        {
+          "token": "But",
+          "token_id": 4071
+        },
+        {
+          "token": " the",
+          "token_id": 279
+        },
+        {
+          "token": " problem",
+          "token_id": 3575
+        },
+        {
+          "token": " statement",
+          "token_id": 5224
+        },
+        {
+          "token": " says",
+          "token_id": 2795
+        },
+        {
+          "token": " \"",
+          "token_id": 330
+        }
+      ],
+      "grafted_output": "10000001? Actually 10^8",
+      "circuit_output": "1000000",
+      "max_dz_circ": 63520.2891,
+      "steps": [
+        {
+          "token": "1",
+          "token_id": 16,
+          "dz_circ": 41123.6758,
+          "active": true
+        },
+        {
+          "token": "000",
+          "token_id": 931,
+          "dz_circ": 63520.2891,
+          "active": true
+        },
+        {
+          "token": "000",
+          "token_id": 931,
+          "dz_circ": 62488.668,
+          "active": true
+        },
+        {
+          "token": "1",
+          "token_id": 16,
+          "dz_circ": 0.0,
+          "active": false
+        },
+        {
+          "token": "?",
+          "token_id": 30,
+          "dz_circ": 0.0,
+          "active": false
+        },
+        {
+          "token": " Actually",
+          "token_id": 34863,
+          "dz_circ": 0.0,
+          "active": false
+        },
+        {
+          "token": " ",
+          "token_id": 220,
+          "dz_circ": 0.0,
+          "active": false
+        },
+        {
+          "token": "10",
+          "token_id": 605,
+          "dz_circ": 0.0,
+          "active": false
+        },
+        {
+          "token": "^",
+          "token_id": 61,
+          "dz_circ": 0.0,
+          "active": false
+        },
+        {
+          "token": "8",
+          "token_id": 23,
+          "dz_circ": 0.0,
+          "active": false
+        }
+      ],
+      "stop_on_disengage": {
+        "output": "1000000",
+        "disengage_step_dz_circ": 0.0,
+        "steps": [
+          {
+            "token": "1",
+            "token_id": 16,
+            "dz_circ": 41123.6758,
+            "active": true
+          },
+          {
+            "token": "000",
+            "token_id": 931,
+            "dz_circ": 63520.2891,
+            "active": true
+          },
+          {
+            "token": "000",
+            "token_id": 931,
+            "dz_circ": 62488.668,
+            "active": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ood_currency_guard",
+      "category": "ood_abstention",
+      "title": "OOD Currency Guard ($) \u2014 Exact 0.0000 Circuit Silence",
+      "prompt": "Price check: $125 + $340 = ",
+      "expected": null,
+      "base_output": "465.\n\nBut the",
+      "base_steps": [
+        {
+          "token": "465",
+          "token_id": 19988
+        },
+        {
+          "token": ".",
+          "token_id": 13
+        },
+        {
+          "token": "\n",
+          "token_id": 198
+        },
+        {
+          "token": "\n",
+          "token_id": 198
+        },
+        {
+          "token": "But",
+          "token_id": 4071
+        },
+        {
+          "token": " the",
+          "token_id": 279
+        }
+      ],
+      "grafted_output": "465.\n\nBut the",
+      "circuit_output": "",
+      "max_dz_circ": 0.0,
+      "steps": [
+        {
+          "token": "465",
+          "token_id": 19988,
+          "dz_circ": 0.0,
+          "active": false
+        },
+        {
+          "token": ".",
+          "token_id": 13,
+          "dz_circ": 0.0,
+          "active": false
+        },
+        {
+          "token": "\n",
+          "token_id": 198,
+          "dz_circ": 0.0,
+          "active": false
+        },
+        {
+          "token": "\n",
+          "token_id": 198,
+          "dz_circ": 0.0,
+          "active": false
+        },
+        {
+          "token": "But",
+          "token_id": 4071,
+          "dz_circ": 0.0,
+          "active": false
+        },
+        {
+          "token": " the",
+          "token_id": 279,
+          "dz_circ": 0.0,
+          "active": false
+        }
+      ]
+    },
+    {
+      "id": "ood_mul_ovf_guard",
+      "category": "ood_abstention",
+      "title": "MUL_OVF Guard (deg(A)+deg(B)=3+3 >= 6) \u2014 Exact 0.0000 Circuit Silence",
+      "prompt": "1000 * 1000 = ",
+      "expected": null,
+      "base_output": "1e6, which is fine.",
+      "base_steps": [
+        {
+          "token": "1",
+          "token_id": 16
+        },
+        {
+          "token": "e",
+          "token_id": 68
+        },
+        {
+          "token": "6",
+          "token_id": 21
+        },
+        {
+          "token": ",",
+          "token_id": 11
+        },
+        {
+          "token": " which",
+          "token_id": 902
+        },
+        {
+          "token": " is",
+          "token_id": 374
+        },
+        {
+          "token": " fine",
+          "token_id": 7060
+        },
+        {
+          "token": ".",
+          "token_id": 13
+        }
+      ],
+      "grafted_output": "1e6, which is fine.",
+      "circuit_output": "",
+      "max_dz_circ": 0.0,
+      "steps": [
+        {
+          "token": "1",
+          "token_id": 16,
+          "dz_circ": 0.0,
+          "active": false
+        },
+        {
+          "token": "e",
+          "token_id": 68,
+          "dz_circ": 0.0,
+          "active": false
+        },
+        {
+          "token": "6",
+          "token_id": 21,
+          "dz_circ": 0.0,
+          "active": false
+        },
+        {
+          "token": ",",
+          "token_id": 11,
+          "dz_circ": 0.0,
+          "active": false
+        },
+        {
+          "token": " which",
+          "token_id": 902,
+          "dz_circ": 0.0,
+          "active": false
+        },
+        {
+          "token": " is",
+          "token_id": 374,
+          "dz_circ": 0.0,
+          "active": false
+        },
+        {
+          "token": " fine",
+          "token_id": 7060,
+          "dz_circ": 0.0,
+          "active": false
+        },
+        {
+          "token": ".",
+          "token_id": 13,
+          "dz_circ": 0.0,
+          "active": false
+        }
+      ]
+    }
+  ]
+}

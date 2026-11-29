@@ -1,0 +1,18 @@
+{
+  "granite_4_2_3b_v2": {
+    "base_model_id": "ibm-granite/granite-4.2-3b",
+    "patch_file": "granite_4_2_3b_v2_patch.safetensors",
+    "sha256": "21482b08bf0cc0a41fc1822b88c09f3b581b013294b51d31e6bf4c0821b83c20",
+    "bytes": 15970496,
+    "K": 1140,
+    "nnz": 1327398
+  },
+  "qwen_3_5_4b_v2": {
+    "base_model_id": "Qwen/Qwen3.5-4B",
+    "patch_file": "qwen_3_5_4b_v2_patch.safetensors",
+    "sha256": "5dc4f8bc51d7b742ba833693b440cca9d92f4eb9c4484e9c2dd7f96a21de89df",
+    "bytes": 29263780,
+    "K": 2555,
+    "nnz": 2386234
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "minus_memoryless_clamp_all6_heads": {
+    "arith_90": {
+      "N": 90,
+      "lead_int_acc_pct": 100.0,
+      "add_acc_pct": 100.0,
+      "sub_acc_pct": 100.0,
+      "mul_acc_pct": 100.0
+    },
+    "digit_end_ood_ft_100": 0,
+    "digit_end_ood_max_dz": 0.0
+  },
+  "minus_silu_antisymmetry_all6_heads": {
+    "arith_90": {
+      "N": 90,
+      "lead_int_acc_pct": 100.0,
+      "add_acc_pct": 100.0,
+      "sub_acc_pct": 100.0,
+      "mul_acc_pct": 100.0
+    },
+    "digit_end_ood_ft_100": 0,
+    "digit_end_ood_max_dz": 0.0
+  },
+  "minus_differential_readout_single_ended_digit_ood": {
+    "arith_90": {
+      "N": 90,
+      "lead_int_acc_pct": 100.0,
+      "add_acc_pct": 100.0,
+      "sub_acc_pct": 100.0,
+      "mul_acc_pct": 100.0
+    },
+    "digit_end_ood_ft_100": 0,
+    "digit_end_ood_max_dz": 0.01416
+  }
+}

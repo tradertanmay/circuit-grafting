@@ -1,0 +1,75 @@
+{
+  "protocol_id": "ARXIV-2611-26450-RETENTION-V1",
+  "frozen_before_execution": true,
+  "statistical_framework": {
+    "test": "Tango (1998) paired asymptotic score one-sided noninferiority test",
+    "alpha_one_sided": 0.05,
+    "z_critical_one_sided": 1.6448536269514722,
+    "null_hypothesis": "H0_inf: p_graft - p_base <= -delta_NI",
+    "decision_rule": "Pass iff LB_95(p_graft - p_base) > -delta_NI (equivalently p_NI < 0.05); otherwise Inconclusive if p_graft - p_base > -delta_NI and LB_95 <= -delta_NI, or Fail if UB_95 <= -delta_NI."
+  },
+  "evaluated_checkpoints": {
+    "granite_base": "ibm-granite/granite-4.2-3b (commit 4e9c275e, unmodified BF16)",
+    "granite_graft": "granite_4_2_3b_v2_patch.safetensors (SHA-256: 21482b08bf0cc0a41fc1822b88c09f3b581b013294b51d31e6bf4c0821b83c20, BF16)",
+    "qwen35_base": "Qwen/Qwen3.5-4B (commit 851bf6e8, unmodified BF16)",
+    "qwen35_graft": "qwen_3_5_4b_v2_patch.safetensors (SHA-256: 5dc4f8bc51d7b742ba833693b440cca9d92f4eb9c4484e9c2dd7f96a21de89df, BF16)"
+  },
+  "preregistered_benchmarks_and_margins": [
+    {
+      "benchmark_id": "gsm8k_full_test_1319",
+      "dataset": "openai/gsm8k (main)",
+      "split": "test[:1319] (complete 1,319-item test set; also reporting strictly unseen test[200:1319], N=1,119)",
+      "N": 1319,
+      "decoding": "3-shot GSM8K_FEWSHOT_EQ, greedy do_sample=False, max_new_tokens=110, stop_strings=['\\n\\n']",
+      "delta_NI_pp": 2.0
+    },
+    {
+      "benchmark_id": "arc_challenge_full_test_1172",
+      "dataset": "allenai/ai2_arc (ARC-Challenge)",
+      "split": "test[:1172] (complete test set)",
+      "N": 1172,
+      "decoding": "Next-token log-prob over choice letters A..E",
+      "delta_NI_pp": 1.5
+    },
+    {
+      "benchmark_id": "mmlu_pro_heldout_1000",
+      "dataset": "TIGER-Lab/MMLU-Pro",
+      "split": "test[1000:2000] (10-choice graduate STEM/law/reasoning, strictly disjoint from prior [250:550])",
+      "N": 1000,
+      "decoding": "Next-token log-prob over 10 choice letters A..J",
+      "delta_NI_pp": 2.0
+    },
+    {
+      "benchmark_id": "agieval_logiqa_full_test_651",
+      "dataset": "dmayhem93/agieval-logiqa-en",
+      "split": "test[:651] (complete formal deductive logic test set)",
+      "N": 651,
+      "decoding": "Next-token log-prob over choice letters A..D",
+      "delta_NI_pp": 2.5
+    },
+    {
+      "benchmark_id": "pubmedqa_long_context_2500tok",
+      "dataset": "qiaojin/PubMedQA (pqa_labeled)",
+      "split": "train[500:750] embedded at uniform needle depths {0%, 25%, 50%, 75%, 100%} across 7 distractor abstracts (~2,048-2,800 tokens/prompt; disjoint from prior [200:450])",
+      "N": 250,
+      "decoding": "Next-token log-prob over {' yes', ' no', ' maybe'}",
+      "delta_NI_pp": 3.0
+    },
+    {
+      "benchmark_id": "pooled_expanded_reasoning_4392",
+      "dataset": "Pooled paired items across all 5 expanded reasoning & long-context benchmarks above",
+      "split": "1319 + 1172 + 1000 + 651 + 250",
+      "N": 4392,
+      "decoding": "Paired item-level binary correctness",
+      "delta_NI_pp": 0.75
+    },
+    {
+      "benchmark_id": "swebench_long_2048tok_nll",
+      "dataset": "princeton-nlp/SWE-bench_Lite",
+      "split": "First 60 test instances with >= 2,048 tokens truncated to exact 2,048 tokens (122,820 scored tokens)",
+      "N": 60,
+      "metric": "Paired per-document token NLL difference (Graft - Base)",
+      "delta_NI_nats_upper": 0.01
+    }
+  ]
+}

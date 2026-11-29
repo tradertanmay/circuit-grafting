@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+*.tmp
+.r1_stage_cache.json
+.r1_cuda_retention_cache.json
+*.egg-info/
+dist/
+build/
+.ipynb_checkpoints/
