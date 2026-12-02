@@ -165,7 +165,28 @@ Operating envelope & decode behavior (full traces in **[`docs/KNOWN_BEHAVIOR.md`
 
 ---
 
+## Beyond Arithmetic: Programming LLMs Directly
+
+The 6-digit ALU is one concrete example. The underlying question is wider: what if new capabilities could be programmed directly into an LLM's weights without retraining?
+
+- **Logic and computation:** Exact Boolean circuits, majority voters, parity checkers, and multi-digit arithmetic inside the weights (Boolean circuits, 5-bit voters, and 8-layer division are already included in this repo).
+- **Built-in rules and guardrails:** Deterministic rules, format validators, and constraint checkers that run natively in the forward pass.
+- **Multiple capabilities in one model:** Independent computational modules added to the same pretrained backbone without fine-tuning its original weights.
+- **Neural and symbolic computation together:** Exact computation and natural language reasoning in a single model, without relying only on external tools.
+
+Taken together, these primitives point toward treating pretrained LLMs as general programmable substrates.
+
+---
+
+## Other Work
+
+- **[EnterpriseSim](https://github.com/EnterpriseSim/enterprisesim):** A transactional gym and benchmark for training and evaluating AI agents in enterprise environments (83 tasks across six connected departments with real database transactions).
+
+---
+
 ## Citation & License
+
+If you build on this paper, code, or compiled patches, please cite the work (and consider starring the repository):
 
 ```bibtex
 @article{sah2026cpuinsidellm,
