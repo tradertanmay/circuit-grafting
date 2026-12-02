@@ -1,6 +1,10 @@
 name: CPU Verification & Proof Audits
 
 on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 jobs:
@@ -17,7 +21,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install --index-url https://download.pytorch.org/whl/cpu torch
-          pip install transformers safetensors huggingface_hub datasets numpy mpmath pytest
+          pip install setuptools wheel transformers safetensors huggingface_hub datasets numpy mpmath pytest
           pip install --no-deps --no-build-isolation .
 
       - name: Run unit tests & SHA-256 manifest verification
